@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WeatherAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  
+  <div id="sky" class="sky" data-mode="day">
+    <div class="sky__base"></div>
+    <div class="sky__glow"></div>
+    <div class="sky__stars" aria-hidden="true"></div>
+    <div id="fx" class="fx" aria-hidden="true"></div>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">☁️</div>
+        <div>
+          <h1 id="t_brand">WeatherAI</h1>
+          <p class="muted" id="t_sub">توقع</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="clock">
+          <div class="clock__time" id="time">--:--</div>
+          <div class="clock__date muted" id="date">----</div>
+        </div>
+
+        <button class="btn btn--ghost" id="btnLang" title="Arabic / English">AR / EN</button>
+        <button class="btn btn--ghost" id="btnLocate" title="Use my location">📍 <span id="t_locate">موقعي</span></button>
+      </div>
+    </header>
+
+
+    <section class="hero">
+      <div class="hero__top glass">
+        <div class="hero__left">
+          <div class="search">
+            <input id="cityInput" class="input" type="text" placeholder="اكتب اسم المدينة (مثال: Kirkuk)" autocomplete="off" />
+            <button id="btnSearch" class="btn"><span id="t_search">بحث</span></button>
+          </div>
+
+          <div class="meta">
+            <div class="pill" id="placePill">📌 —</div>
+            <div class="pill" id="statusPill">🌤️ —</div>
+            <div class="pill pill--ok" id="outdoorPill">✅ —</div>
+          </div>
+
+          <div class="iosNow">
+            <div class="iosNow__temp">
+              <span id="tempNow">--</span><span class="deg">°</span>
+            </div>
+            <div class="iosNow__desc">
+              <div class="iosNow__main">
+                <span id="sceneIcon" class="iosNow__icon">⛅</span>
+                <span id="sceneName" class="iosNow__label">—</span>
+              </div>
+              <div class="iosNow__sub muted" id="hiLo">-- / --</div>
+            </div>
+          </div>
+
+          <div class="hint muted" id="t_hint">
+            * البيانات حقيقية من Open-Meteo. استخدم “موقعي” أو اكتب اسم مدينة.
+          </div>
+        </div>
+
+        <div class="hero__right">
+          <div class="mini glass2">
+            <div class="mini__row">
+              <span class="muted" id="t_wind">الرياح</span>
+              <strong id="windNow">-- km/h</strong>
+            </div>
+            <div class="mini__row">
+              <span class="muted" id="t_hum">الرطوبة</span>
+              <strong id="humidityNow">--%</strong>
+            </div>
+            <div class="mini__row">
+              <span class="muted" id="t_precip">هطول</span>
+              <strong id="precipNow">-- mm</strong>
+            </div>
+            <div class="mini__row">
+              <span class="muted" id="t_sunrise">شروق</span>
+              <strong id="sunrise">--:--</strong>
+            </div>
+            <div class="mini__row">
+              <span class="muted" id="t_sunset">غروب</span>
+              <strong id="sunset">--:--</strong>
+            </div>
+            <div class="mini__row">
+              <span class="muted" id="t_tz">المنطقة الزمنية</span>
+              <strong id="tz">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart panel -->
+      <div class="hero__bottom">
+        <section class="glass panel">
+          <div class="panel__head">
+            <h2 id="t_smart">التوصيات الذكية</h2>
+            <div class="muted" id="updatedAt">آخر تحديث: —</div>
+          </div>
+
+          <div class="smart">
+            <div class="smart__box">
+              <div class="smart__title" id="t_todayAdvice">نصيحة اليوم</div>
+              <ul class="smart__list" id="adviceList"></ul>
+            </div>
+            <div class="smart__box">
+              <div class="smart__title" id="t_warnings">تحذيرات</div>
+              <ul class="smart__list" id="warningList"></ul>
+            </div>
+            <div class="smart__box">
+              <div class="smart__title" id="t_bestDays">أفضل أيام للخروج</div>
+              <div class="bestDays" id="bestDays"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 7 days -->
+    <section class="glass panel">
+      <div class="panel__head">
+        <h2 id="t_7days">توقعات 7 أيام</h2>
+        <div class="muted" id="t_hover">مرّر على أي يوم لتغيير المشهد</div>
+      </div>
+      <div class="grid" id="forecastGrid" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer muted">
+      <span>© WeatherAI</span>
+      <span id="t_footer">— Graduation Project: Weather Forecast with Smart Recommendations</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
